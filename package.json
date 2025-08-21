@@ -1,29 +1,29 @@
 {
-  "name": "@lobehub/chat",
-  "version": "1.113.0",
-  "description": "Lobe Chat - an open-source, high-performance chatbot framework that supports speech synthesis, multimodal, and extensible Function Call plugin system. Supports one-click free deployment of your private ChatGPT/LLM web application.",
+  "name": "@qosta/chat",
+  "version": "1.0.0",
+  "description": "Qosta - Your friendly AI assistant for everyday tasks, tailored for Nigeria and Africa. Get help with visas, exams, jobs, travel, payments, and more.",
   "keywords": [
-    "framework",
+    "ai-assistant",
     "chatbot",
-    "chatgpt",
-    "nextjs",
-    "vercel-ai",
-    "openai",
-    "azure-openai",
-    "visual-model",
-    "tts",
-    "stt"
+    "nigeria",
+    "africa",
+    "consumer",
+    "saas",
+    "visa-help",
+    "exams",
+    "jobs",
+    "travel"
   ],
-  "homepage": "https://github.com/lobehub/lobe-chat",
+  "homepage": "https://qosta.com",
   "bugs": {
-    "url": "https://github.com/lobehub/lobe-chat/issues/new/choose"
+    "url": "mailto:support@qosta.com"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/lobehub/lobe-chat.git"
+    "url": "private"
   },
-  "license": "MIT",
-  "author": "LobeHub <i@lobehub.com>",
+  "license": "UNLICENSED",
+  "author": "Qosta <hello@qosta.com>",
   "sideEffects": false,
   "workspaces": [
     "packages/*"
