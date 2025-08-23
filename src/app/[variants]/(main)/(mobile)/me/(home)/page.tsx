@@ -1,20 +1,19 @@
 import { redirect } from 'next/navigation';
-import { Center } from 'react-layout-kit';
 
-import BrandWatermark from '@/components/BrandWatermark';
+import { BRANDING_NAME } from '@/const/branding';
 import { metadataModule } from '@/server/metadata';
 import { translation } from '@/server/translation';
 import { DynamicLayoutProps } from '@/types/next';
 import { RouteVariants } from '@/utils/server/routeVariants';
 
-import Category from './features/Category';
-import UserBanner from './features/UserBanner';
+import MeContent from './features/MeContent';
 
 export const generateMetadata = async (props: DynamicLayoutProps) => {
   const locale = await RouteVariants.getLocale(props);
   const { t } = await translation('common', locale);
   return metadataModule.generate({
-    title: t('tab.me'),
+    title: `Account · ${BRANDING_NAME}`,
+    description: 'Manage your Qosta account, data, and preferences',
     url: '/me',
   });
 };
@@ -24,17 +23,9 @@ const Page = async (props: DynamicLayoutProps) => {
 
   if (!isMobile) return redirect('/chat');
 
-  return (
-    <>
-      <UserBanner />
-      <Category />
-      <Center padding={16}>
-        <BrandWatermark />
-      </Center>
-    </>
-  );
+  return <MeContent />;
 };
 
-Page.displayName = 'Me';
+Page.displayName = 'QostaMePage';
 
 export default Page;

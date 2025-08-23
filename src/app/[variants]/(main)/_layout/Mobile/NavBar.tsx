@@ -12,7 +12,6 @@ import { useTranslation } from 'react-i18next';
 import { MOBILE_TABBAR_HEIGHT } from '@/const/layoutTokens';
 import { useActiveTabKey } from '@/hooks/useActiveTabKey';
 import { SidebarTabKey } from '@/store/global/initialState';
-import { featureFlagsSelectors, useServerConfigStore } from '@/store/serverConfig';
 
 const useStyles = createStyles(({ css, token }) => ({
   active: css`
@@ -34,43 +33,41 @@ const NavBar = memo(() => {
   const activeKey = useActiveTabKey();
   const router = useRouter();
 
-  const { showMarket } = useServerConfigStore(featureFlagsSelectors);
-
+  // Simplified Qosta navigation - only Chat, Discover, and Me
   const items: TabBarProps['items'] = useMemo(
-    () =>
-      [
-        {
-          icon: (active: boolean) => (
-            <Icon className={active ? styles.active : undefined} icon={MessageSquare} />
-          ),
-          key: SidebarTabKey.Chat,
-          onClick: () => {
-            router.push('/chat');
-          },
-          title: t('tab.chat'),
+    () => [
+      {
+        icon: (active: boolean) => (
+          <Icon className={active ? styles.active : undefined} icon={MessageSquare} />
+        ),
+        key: SidebarTabKey.Chat,
+        onClick: () => {
+          router.push('/chat');
         },
-        showMarket && {
-          icon: (active: boolean) => (
-            <Icon className={active ? styles.active : undefined} icon={Compass} />
-          ),
-          key: SidebarTabKey.Discover,
-          onClick: () => {
-            router.push('/discover');
-          },
-          title: t('tab.discover'),
+        title: 'Chat',
+      },
+      {
+        icon: (active: boolean) => (
+          <Icon className={active ? styles.active : undefined} icon={Compass} />
+        ),
+        key: SidebarTabKey.Discover,
+        onClick: () => {
+          router.push('/discover');
         },
-        {
-          icon: (active: boolean) => (
-            <Icon className={active ? styles.active : undefined} icon={User} />
-          ),
-          key: SidebarTabKey.Me,
-          onClick: () => {
-            router.push('/me');
-          },
-          title: t('tab.me'),
+        title: 'Discover',
+      },
+      {
+        icon: (active: boolean) => (
+          <Icon className={active ? styles.active : undefined} icon={User} />
+        ),
+        key: SidebarTabKey.Me,
+        onClick: () => {
+          router.push('/me');
         },
-      ].filter(Boolean) as TabBarProps['items'],
-    [t],
+        title: 'Me',
+      },
+    ],
+    [router, styles.active],
   );
 
   return (
@@ -83,6 +80,6 @@ const NavBar = memo(() => {
   );
 });
 
-NavBar.displayName = 'NavBar';
+NavBar.displayName = 'QostaNavBar';
 
 export default NavBar;

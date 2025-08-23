@@ -1,44 +1,29 @@
-import StructuredData from '@/components/StructuredData';
-import { ldModule } from '@/server/ld';
-import { metadataModule } from '@/server/metadata';
+import { Metadata } from 'next';
+import { Suspense } from 'react';
+
+import { BRANDING_NAME } from '@/const/branding';
+import { translation } from '@/server/translation';
 import { DynamicLayoutProps } from '@/types/next';
-import { parsePageMetaProps } from '@/utils/server/pageProps';
+import { RouteVariants } from '@/utils/server/routeVariants';
 
-import Client from './Client';
+import DiscoverContent from './features/DiscoverContent';
 
-export const generateMetadata = async (props: DynamicLayoutProps) => {
-  const { locale, t } = await parsePageMetaProps(props);
-  return metadataModule.generate({
-    alternate: true,
-    description: t('discover.description'),
-    locale,
-    title: t('discover.title'),
-    url: '/discover',
-  });
+export const generateMetadata = async (props: DynamicLayoutProps): Promise<Metadata> => {
+  const locale = await RouteVariants.getLocale(props);
+  const { t } = await translation('metadata', locale);
+  
+  return {
+    title: `Discover Agents · ${BRANDING_NAME}`,
+    description: 'Find specialized AI agents for Nigerian tasks like visa help, exams, jobs, travel, and more.',
+  };
 };
 
-const Page = async (props: DynamicLayoutProps) => {
-  const { locale, t, isMobile } = await parsePageMetaProps(props);
-
-  const ld = ldModule.generate({
-    description: t('discover.description'),
-    locale,
-    title: t('discover.title'),
-    url: '/discover',
-    webpage: {
-      enable: true,
-      search: true,
-    },
-  });
-
+const DiscoverPage = async (props: DynamicLayoutProps) => {
   return (
-    <>
-      <StructuredData ld={ld} />
-      <Client mobile={isMobile} />
-    </>
+    <Suspense>
+      <DiscoverContent />
+    </Suspense>
   );
 };
 
-Page.DisplayName = 'DiscoverHome';
-
-export default Page;
+export default DiscoverPage;
