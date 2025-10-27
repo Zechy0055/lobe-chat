@@ -19,16 +19,27 @@ const useStyles = createStyles(({ css }) => {
 const CustomTextLogo = memo<FlexboxProps & { size: number }>(({ size, style, ...rest }) => {
   return (
     <Flexbox
+      align="center"
       height={size}
+      horizontal
       style={{
-        fontSize: size / 1.5,
-        fontWeight: 'bolder',
+        fontSize: size / 1.8,
+        fontWeight: '600',
         userSelect: 'none',
+        gap: size / 8,
         ...style,
       }}
       {...rest}
     >
-      {BRANDING_NAME}
+      <span style={{ fontSize: size / 2 }}>🤯</span>
+      <span style={{ 
+        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+        WebkitBackgroundClip: 'text',
+        WebkitTextFillColor: 'transparent',
+        backgroundClip: 'text',
+      }}>
+        {BRANDING_NAME}
+      </span>
     </Flexbox>
   );
 });
@@ -88,12 +99,7 @@ const CustomLogo = memo<LobeChatProps>(({ extra, size = 32, className, style, ty
       break;
     }
     case 'combine': {
-      logoComponent = (
-        <>
-          <CustomImageLogo size={size} />
-          <CustomTextLogo size={size} style={{ marginLeft: Math.round(size / 4) }} />
-        </>
-      );
+      logoComponent = <CustomTextLogo size={size} style={{ marginLeft: Math.round(size / 4) }} />;
 
       if (!extra)
         logoComponent = (
@@ -105,7 +111,7 @@ const CustomLogo = memo<LobeChatProps>(({ extra, size = 32, className, style, ty
       break;
     }
     default: {
-      logoComponent = <CustomImageLogo size={size} style={style} {...rest} />;
+      logoComponent = <CustomTextLogo size={size} style={style} {...rest} />;
       break;
     }
   }
